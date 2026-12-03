@@ -20,6 +20,26 @@ fn part_1_and_2(ids: &str) -> (i32, i32) {
 
     return (most_common, least_common);
 }
+// Cleaner approach for both parts in one (should split them though now)
+fn both_parts(ids: &str) -> (i32, i32) {
+    let mut count: HashMap<i32, i32> = HashMap::new();
+    for id in ids.split_whitespace() {
+        let id: i32 = id.parse().unwrap();
+        *count.entry(id).or_insert(0) += 1;
+    }
+
+    let ordered_by_count: BTreeSet<(i32, i32)> = count.into_iter().map(|(id, c)| (c, id)).collect();
+
+    let most_common = ordered_by_count.iter().take(3).map(|&(_, id)| id).product();
+    let least_common = ordered_by_count
+        .iter()
+        .rev()
+        .take(3)
+        .map(|&(_, id)| id)
+        .product();
+
+    (most_common, least_common)
+}
 
 fn main() {
     let input = "57
