@@ -21,7 +21,7 @@ fn part_1_and_2(ids: &str) -> (i32, i32) {
     return (most_common, least_common);
 }
 // Cleaner approach for both parts in one (should split them though now)
-fn both_parts(ids: &str) -> (i32, i32) {
+fn _both_parts(ids: &str) -> (i32, i32) {
     let mut count: HashMap<i32, i32> = HashMap::new();
     for id in ids.split_whitespace() {
         let id: i32 = id.parse().unwrap();
